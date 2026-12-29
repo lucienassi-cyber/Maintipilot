@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container">
+
+    <h1>Calendrier de maintenance préventive</h1>
+
+    <p>Suivi des échéances des 5 machines.</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Machine</th>
+                <th>Code</th>
+                <th>Opération</th>
+                <th>Dernière intervention</th>
+                <th>Prochaine échéance</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            {% for t in tasks %}
+            <tr>
+                <td>{{ t.equipment }}</td>
+                <td>{{ t.code }}</td>
+                <td>{{ t.title }}</td>
+                <td>{{ t.last_done or 'Non renseignée' }}</td>
+                <td>{{ t.next_due }}</td>
+
+                <td>
+                    <form method="POST">
+                        <input type="hidden" name="task_id" value="{{ t.id }}">
+
+                        <input type="hidden" name="frequency_days"
+                               value="{{ t.frequency_days }}">
+
+                        <button type="submit">
+                            Maintenance effectuée
+                        </button>
+                    </form>
+                </td>
+            </tr>
+
+            {% else %}
+            <tr>
+                <td colspan="6">Aucune maintenance programmée.</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+</div>
+
+{% endblock %}
