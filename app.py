@@ -138,6 +138,7 @@ def update_status(wid):
     else: c.execute("UPDATE work_orders SET status=? WHERE id=?",(status,wid))
     c.commit(); c.close(); flash("Ordre de travail mis à jour."); return redirect(request.referrer or url_for("dashboard"))
 
+init_db()
+
 if __name__=="__main__":
-    init_db()
     app.run(debug=True)
