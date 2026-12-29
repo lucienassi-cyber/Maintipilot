@@ -1,0 +1,56 @@
+{% extends "base.html" %}
+
+{% block content %}
+
+<div class="container">
+
+    <h1>{{ e.name }}</h1>
+
+    <h3>Informations de la machine</h3>
+
+    <p><strong>Code :</strong> {{ e.code }}</p>
+    <p><strong>Catégorie :</strong> {{ e.category }}</p>
+    <p><strong>Emplacement :</strong> {{ e.location }}</p>
+    <p><strong>État :</strong> {{ e.status }}</p>
+    <p><strong>Criticité :</strong> {{ e.criticality }}</p>
+
+    <hr>
+
+    <h2>Maintenance préventive</h2>
+
+    <table>
+        <tr>
+            <th>Opération</th>
+            <th>Dernière réalisation</th>
+            <th>Prochaine échéance</th>
+        </tr>
+
+        {% for t in tasks %}
+        <tr>
+            <td>{{ t.title }}</td>
+            <td>{{ t.last_done or 'Non renseignée' }}</td>
+            <td>{{ t.next_due }}</td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <hr>
+
+    <h2>Historique des interventions</h2>
+
+    {% for o in orders %}
+    <p>
+        <strong>{{ o.title }}</strong><br>
+        Date : {{ o.reported_at }}<br>
+        Statut : {{ o.status }}<br>
+        Résolution : {{ o.resolution or 'En attente' }}
+    </p>
+    {% else %}
+    <p>Aucune intervention enregistrée.</p>
+    {% endfor %}
+
+    <a href="{{ url_for('equipment_list') }}">Retour aux équipements</a>
+
+</div>
+
+{% endblock %}
