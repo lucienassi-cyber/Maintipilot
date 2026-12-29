@@ -1,1 +1,41 @@
 
+{% extends "base.html" %}
+
+{% block content %}
+<div class="container">
+    <h2>Ajouter une machine</h2>
+
+    <form method="POST">
+
+        <label>Code de la machine *</label>
+        <input type="text" name="code" required>
+
+        <label>Nom de la machine *</label>
+        <input type="text" name="name" required>
+
+        <label>Catégorie</label>
+        <input type="text" name="category">
+
+        <label>Emplacement</label>
+        <input type="text" name="location">
+
+        <label>Criticité</label>
+        <select name="criticality">
+            <option>Normale</option>
+            <option>Élevée</option>
+            <option>Critique</option>
+        </select>
+
+        <label>Date de mise en service</label>
+        <input type="date" name="commissioned_on">
+
+        <label>Observations</label>
+        <textarea name="notes"></textarea>
+
+        <br><br>
+        <button type="submit">Enregistrer la machine</button>
+
+        <a href="{{ url_for('equipment_list') }}">Annuler</a>
+    </form>
+</div>
+{% endblock %}
